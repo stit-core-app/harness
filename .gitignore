@@ -1,0 +1,7 @@
+# В git корня — только его собственные файлы: репо проекта — свои git-репо, local/ — локальное
+/*
+!/.gitignore
+!/CLAUDE.md
+!/.claude/
+/.claude/*
+!/.claude/settings.json
