@@ -17,11 +17,13 @@
 | `frontend/` | `stit-core-app/frontend` в Gitea (`origin`) и на GitHub (`github`), форк `spa-frontend-template` (remote `template`) | кабинет: общая оболочка, холст Карты процесса-опыта, вход |
 | `backend/` | `stit-core-app/backend` в Gitea (`origin`) и на GitHub (`github`), форк `go-backend-template` (remote `template`) | бэкенд: проекты и карты Карты процесса-опыта, загрузка с проверкой утилитой слоя, API |
 | `infra/` | `stit-core-app/infra` в Gitea (`origin`) и на GitHub (`github`), форк `project-infra-template-compose` (remote `template`) | инфра проекта и хаб: запуск в Docker, выкатка |
-| `.github/`, `.profile/` | — | тексты прежних профилей, не публикуем: профилей у новой организации пока нет |
+| `.github/` | `stit-core-app/.github` на GitHub | профиль организации на GitHub — `profile/README.md` |
+| `.profile/` | `stit-core-app/.profile` в Gitea | профиль организации в Gitea — `README.md` |
 | `local/` | — | локальное: выгрузки, черновики, логи, временные файлы; не в git |
 
-Кроме прежних профилей, репо, которого у проекта нет, в таблице не держим; новый репо — новая строка
-и новая папка. Новые репо, в том числе профили, заводим, когда владелец сказал «да».
+Репо, которого у проекта нет, в таблице не держим; новый репо — новая строка и новая папка. Новые
+репо заводим, когда владелец сказал «да». Профили говорят, на каком этапе проект: сменился этап —
+правим статус в обоих.
 
 ## Методы
 
