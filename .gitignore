@@ -2,6 +2,11 @@
 /*
 !/.gitignore
 !/CLAUDE.md
+!/AGENTS.md
 !/.claude/
 /.claude/*
 !/.claude/settings.json
+!/.agents/
+/.agents/*
+!/.agents/rules/
+!/.agents/skills/
