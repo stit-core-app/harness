@@ -3,10 +3,13 @@
 !/.gitignore
 !/CLAUDE.md
 !/AGENTS.md
+!/LICENSE
 !/.claude/
 /.claude/*
 !/.claude/settings.json
+!/.claude/skills/
 !/.agents/
 /.agents/*
 !/.agents/rules/
 !/.agents/skills/
+!/.template/

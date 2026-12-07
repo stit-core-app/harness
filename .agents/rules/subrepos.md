@@ -1,17 +1,15 @@
 ---
 trigger: always_on
-description: "Порядок работы агентов с подрепозиториями stit-core-app (strategy, frontend, backend, infra)."
+description: "Памятка для агентов в корне проекта: работа с вложенными репозиториями, запреты сессии, дотошность, гигиена и единый формат ответа."
 ---
 
-# Подрепозитории `stit-core-app`
+# Работа из корня проекта (Claude Code, Codex, Antigravity)
 
-При работе во вложенном репозитории сначала читай его `CLAUDE.md` (или `AGENTS.md`), затем узкие правила из его `.claude/rules/*.md` и нужный скилл из `.claude/skills/<имя>/SKILL.md`:
+Карта проекта и правила работы 1–16 лежат в `CLAUDE.md` (симлинк `AGENTS.md -> CLAUDE.md`), корневые скиллы (`/init-root`, `/root-status`, `/plan-fact`) подключены в `.claude/skills/` и `.agents/skills/`.
 
-| Подрепо | Инструкция и правила | Скиллы |
-|---|---|---|
-| `strategy/` | `strategy/CLAUDE.md`, `strategy/.claude/rules/` | подключены в `.agents/skills/` корня и в `strategy/.agents/skills/` |
-| `frontend/` | `frontend/CLAUDE.md`, `frontend/.claude/rules/` | `frontend/.claude/skills/` (`smartdev`, `plan`, `release`, `scaffold`, `stack-deep-dive`, `de-template`, `init-service`) |
-| `backend/` | `backend/CLAUDE.md`, `backend/.claude/rules/` | `backend/.claude/skills/` (`smartdev`, `plan`, `release`, `scaffold`, `stack-deep-dive`, `infra-handoff`, `triage-failure`, `upgrade`, `de-template`, `init-service`) |
-| `infra/` | `infra/CLAUDE.md`, `infra/.claude/rules/` | `infra/.claude/skills/` (`smartdev`, `plan`, `triage`, `add-service`, `bootstrap-vps`, `connect-strategies`, `dr-restore`, `init-project`, `service-deep-dive`, `stack-deep-dive`, `de-template`) |
-
-Команды и проверки каждого подрепо запускаются из его папки (`(cd <репо> && …)` или `git -C <репо> …`). Если скилл вызывает специализированного агента из `.claude/agents/*.md`, передавай текст этого файла в задание субагенту.
+- **Во вложенном репо — его обвязкой:** перед работой в `strategy/`, `infra/`, `backend/`, `frontend/`, `site/`, `<bot>/` или `mobile/` прочитай его `CLAUDE.md` (или `AGENTS.md`), нужные узкие правила из `.claude/rules/*.md` и скилл из `.claude/skills/<имя>/SKILL.md`.
+- **Агенты репо:** файлы `.claude/agents/*.md` внутри вложенного репо из корня автоматически не подгружаются — при вызове такого агента передавай текст его файла и задачу фоновому субагенту.
+- **Команды репо — от его папки:** выполняй в подоболочке `(cd infra && make status)` или через `git -C <репо> …`, не смещая рабочую папку сессии корня.
+- **Запреты сессии (`.claude/settings.json` корня и подрепо):** обход хуков (`--no-verify`, `--no-gpg-sign`, `commit -n`, `hooksPath`, `LEFTHOOK`, `SKIP_PREPUSH`), переписывание истории и удаление данных (`push --force`, `reset --hard`, `checkout --`, `clean -f`, `rm -rf`, `down -v`, `docker volume rm`), публикация пакетов (`npm/pnpm publish`), чтение и правка `.env`, `.env.*`, `.agent-session*`, ключей/сертификатов и git-хуков — никогда.
+- **Глубокое мышление, дотошность и гигиена:** не экономь на внутреннем `thinking` до действий (прокручивай контрпримеры, скрытые связи и гонки; краткость — только в ответе человеку); проверяй живой рантайм, реальные данные и граничные режимы вместо первой гипотезы или формально зелёной сборки; сверяй контракты сквозь все слои (`strategy/` ↔ код ↔ схемы/миграции ↔ конфиг/env ↔ Docker/compose ↔ живой процесс и логи) до первопричины; не оставляй мёртвого кода, хвостов конфигов и ручных хотфиксов мимо Git, `strategy/` и `infra/`; проверяй логи на тихие `WARN`/`ERROR` и убирай за собой временные файлы, контейнеры и отработанные `git worktree`.
+- **Формат ответа:** в начале — короткое саммари (1–2 фразы с главным итогом), в конце — пять коротких пунктов: **Сделано** / **Делаю** / **Дальше** / **Нужно от владельца** / **Риски и вопросы** (в клиентском режиме `strategy/` формат ответа свой).
